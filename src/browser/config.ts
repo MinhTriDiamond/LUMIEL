@@ -1,5 +1,5 @@
 window.LUMIEL_CONFIG =
-  location.origin === "https://lumiel-6wf.pages.dev"
+  location.origin === "https://lumiel999.pages.dev"
     ? {
         supabaseUrl: "https://jiyfllpjnnuesznwdvgq.supabase.co",
         supabaseAnonKey:

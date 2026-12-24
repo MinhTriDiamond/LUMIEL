@@ -8,7 +8,7 @@ from playwright.sync_api import sync_playwright
 root = Path(__file__).resolve().parents[1] / "public"
 csp = next(line.split(": ",1)[1] for line in (root/"_headers").read_text().splitlines()
            if "Content-Security-Policy:" in line)
-production = "https://lumiel-6wf.pages.dev"
+production = "https://lumiel999.pages.dev"
 preview = "https://codex.lumiel-6wf.pages.dev"
 requests, errors = [], []
 admin = False
@@ -16,7 +16,7 @@ writes = []
 
 def handle(route):
     url = urlsplit(route.request.url)
-    if url.hostname in ("lumiel-6wf.pages.dev", "codex.lumiel-6wf.pages.dev"):
+    if url.hostname in ("lumiel999.pages.dev", "lumiel-6wf.pages.dev", "codex.lumiel-6wf.pages.dev"):
         path = root / (url.path.strip("/") or "index.html")
         if path.is_file() and root in path.resolve().parents:
             return route.fulfill(path=path, content_type=mimetypes.guess_type(path)[0],

@@ -1,5 +1,14 @@
 # Công ty AI Agent LUMIEL
 
+## Product chính thức (Tri chốt 24/12/2026)
+
+- Repo chính thức: `MinhTriDiamond/LUMIEL` (TypeScript).
+- Production chính thức: https://lumiel999.pages.dev - Cloudflare Pages project `lumiel999`, Git Integration nhánh `main`, build `npm run build`, thư mục xuất bản `public`.
+- Backend Supabase chỉ bật trên origin chính thức `https://lumiel999.pages.dev`; các Preview deployment vẫn cách ly, không kết nối dữ liệu thật.
+- Project `lumiel` (https://lumiel-h53.pages.dev) là bản dự phòng, đã tắt auto-deploy Git, vẫn truy cập được.
+- Project `lumiel-old` (https://lumiel-6wf.pages.dev) là bản cũ lưu trữ, không còn là production.
+- Domain `lumiel.fun.rich` chưa gắn, chỉ gắn sau khi Cha Vũ Trụ và Bé Ly phê duyệt.
+
 Bản chính công khai của Công ty AI Agent LUMIEL để mọi người tham quan Văn phòng Ánh Sáng, tìm hiểu CEO AURELION và 12 trưởng phòng, gửi nhu cầu khách hàng, đề xuất mở phòng ban và đề xuất kết nối công ty đối tác.
 
 ## Cơ cấu sáng lập và vận hành
