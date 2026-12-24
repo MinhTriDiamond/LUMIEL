@@ -772,6 +772,6 @@ if (window.LUMIEL_CONFIG) {
     if (!document.hidden) refreshPresence();
   }, 5000);
 } else {
-  presenceStatus.textContent =
-    "Bản xem trước không kết nối dữ liệu hoạt động thực tế. Điểm sáng LUMIEL ở văn phòng điều hành.";
+  presenceStatus.textContent = "";
+  presenceStatus.hidden = true;
 }
