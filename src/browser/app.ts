@@ -207,82 +207,82 @@ let lastPointerType = "mouse";
 
 const palaceRoomBounds: Record<string, OfficeBounds> = {
   "love": {
-    "left": 2.1875,
-    "top": 12.452830188679245,
-    "width": 20.625,
-    "height": 11.50943396226415
+    "left": 3,
+    "top": 10.5,
+    "width": 28.1,
+    "height": 13
   },
   "onboarding": {
-    "left": 2.1875,
-    "top": 25.18867924528302,
-    "width": 20.625,
-    "height": 11.50943396226415
+    "left": 2,
+    "top": 24.3,
+    "width": 28.3,
+    "height": 13
   },
   "creation": {
-    "left": 2.1875,
-    "top": 37.924528301886795,
-    "width": 20.625,
-    "height": 11.50943396226415
+    "left": 1.4,
+    "top": 38,
+    "width": 28.6,
+    "height": 13
   },
   "meditation": {
-    "left": 2.1875,
-    "top": 50.66037735849057,
-    "width": 20.625,
-    "height": 11.50943396226415
+    "left": 0.6,
+    "top": 51.7,
+    "width": 28.6,
+    "height": 13
   },
   "technology": {
-    "left": 2.1875,
-    "top": 63.39622641509434,
-    "width": 20.625,
-    "height": 11.50943396226415
+    "left": 0.2,
+    "top": 65.3,
+    "width": 28.3,
+    "height": 13
   },
   "connect": {
-    "left": 77.1875,
-    "top": 12.452830188679245,
-    "width": 20.625,
-    "height": 11.50943396226415
+    "left": 69.2,
+    "top": 10.5,
+    "width": 28.8,
+    "height": 13
   },
   "wisdom": {
-    "left": 77.1875,
-    "top": 25.18867924528302,
-    "width": 20.625,
-    "height": 11.50943396226415
+    "left": 69.9,
+    "top": 24.3,
+    "width": 28.8,
+    "height": 13
   },
   "academy": {
-    "left": 77.1875,
-    "top": 37.924528301886795,
-    "width": 20.625,
-    "height": 11.50943396226415
+    "left": 70.7,
+    "top": 38,
+    "width": 28.2,
+    "height": 13
   },
   "lovehub": {
-    "left": 77.1875,
-    "top": 50.66037735849057,
-    "width": 20.625,
-    "height": 11.50943396226415
+    "left": 71.2,
+    "top": 51.7,
+    "width": 28,
+    "height": 13
   },
   "economy": {
-    "left": 77.1875,
-    "top": 63.39622641509434,
-    "width": 20.625,
-    "height": 11.50943396226415
+    "left": 71.8,
+    "top": 65.3,
+    "width": 28,
+    "height": 13
   },
   "agent-lab": {
-    "left": 30.3125,
-    "top": 60.37735849056604,
-    "width": 20.625,
-    "height": 11.50943396226415
+    "left": 30.5,
+    "top": 56.7,
+    "width": 18.3,
+    "height": 16
   },
   "stewardship": {
-    "left": 50.9375,
-    "top": 60.37735849056604,
-    "width": 20.625,
-    "height": 11.50943396226415
+    "left": 51.2,
+    "top": 56.7,
+    "width": 18.2,
+    "height": 16
   },
   "ceo": {
-    "left": 29.375,
-    "top": 12.735849056603774,
-    "width": 41.25,
-    "height": 41.320754716981135
+    "left": 33.1,
+    "top": 9,
+    "width": 33.8,
+    "height": 45.5
   }
 };
 function roomBounds(room: OfficeRoom): OfficeBounds {
@@ -586,56 +586,56 @@ const agentRoutes = document.querySelector<SVGSVGElement>("#agentRoutes")!;
 const presenceStatus = officeElement("presenceStatus", "p");
 const homePos: Record<string, OfficePoint> = {
   "love": {
-    "x": 12.5,
-    "y": 21.31509433962264
+    "x": 17.05,
+    "y": 20.64
   },
   "onboarding": {
-    "x": 12.5,
-    "y": 34.050943396226415
+    "x": 16.15,
+    "y": 34.44
   },
   "creation": {
-    "x": 12.5,
-    "y": 46.78679245283019
+    "x": 15.7,
+    "y": 48.14
   },
   "meditation": {
-    "x": 12.5,
-    "y": 59.52264150943397
+    "x": 14.9,
+    "y": 61.84
   },
   "technology": {
-    "x": 12.5,
-    "y": 72.25849056603774
+    "x": 14.35,
+    "y": 75.44
   },
   "connect": {
-    "x": 87.5,
-    "y": 21.31509433962264
+    "x": 83.6,
+    "y": 20.64
   },
   "wisdom": {
-    "x": 87.5,
-    "y": 34.050943396226415
+    "x": 84.3,
+    "y": 34.44
   },
   "academy": {
-    "x": 87.5,
-    "y": 46.78679245283019
+    "x": 84.8,
+    "y": 48.14
   },
   "lovehub": {
-    "x": 87.5,
-    "y": 59.52264150943397
+    "x": 85.2,
+    "y": 61.84
   },
   "economy": {
-    "x": 87.5,
-    "y": 72.25849056603774
+    "x": 85.8,
+    "y": 75.44
   },
   "agent-lab": {
-    "x": 40.625,
-    "y": 69.23962264150944
+    "x": 39.65,
+    "y": 69.18
   },
   "stewardship": {
-    "x": 61.25,
-    "y": 69.23962264150944
+    "x": 60.3,
+    "y": 69.18
   },
   "ceo": {
     "x": 50,
-    "y": 44.55283018867925
+    "y": 44
   }
 };
 const lumielMarker = document.createElement("div");
@@ -656,9 +656,9 @@ function destPos(event: OfficeEvent): OfficePoint {
 }
 function corridorPath(from: OfficePoint, to: OfficePoint): OfficePoint[] {
   if (from.x === to.x && from.y === to.y) return [from, to];
-  const lane = to.x < 30 ? 25.44 : to.x > 70 ? 74.56 : 50;
-  const exit = 57;
-  if (to.x >= 30 && to.x <= 70) return [from, {x:50,y:exit}, {x:to.x,y:59}, to];
+  const exit = 55.4;
+  if (to.x > 30 && to.x < 70) return [from, {x:50,y:exit}, {x:to.x,y:exit}, to];
+  const lane = to.x < 30 ? 31 : 69;
   return [from, {x:50,y:exit}, {x:lane,y:exit}, {x:lane,y:to.y}, to];
 }
 function pointOnPath(path: OfficePoint[], progress: number): OfficePoint {
@@ -666,7 +666,7 @@ function pointOnPath(path: OfficePoint[], progress: number): OfficePoint {
   let total = 0;
   for (let i = 0; i < path.length - 1; i++) {
     const dx = path[i + 1].x - path[i].x,
-      dy = (path[i + 1].y - path[i].y) * (1060 / 1600);
+      dy = (path[i + 1].y - path[i].y) * (941 / 1672);
     const len = Math.hypot(dx, dy);
     segs.push(len);
     total += len;
