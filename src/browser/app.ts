@@ -194,19 +194,7 @@ const departments: OfficeRoom[] = [
     capability: "Điều phối vận hành, kiểm tra chất lượng và bảo vệ nền tảng.",
   },
 ];
-const coCreator: OfficeRoom = {
-  code: "TRI",
-  room: "Co-Creator - Minh Tri",
-  head: "Minh Tri",
-  title: "Co-Creator",
-  icon: "♛",
-  x: 18,
-  y: 22,
-  mission: "Tri đồng sáng tạo và phê duyệt việc quan trọng cùng LUMIEL.",
-  capability:
-    "Đồng sáng tạo, phê duyệt vận hành việc quan trọng và giữ tinh thần phụng sự.",
-};
-const rooms = [coCreator, ...departments];
+const rooms = departments;
 const hotspots = officeElement("hotspots", "div");
 const roomCard = officeElement("roomCard", "div");
 const officeStage = officeElement("officeStage", "div");
@@ -217,21 +205,90 @@ let fadeTimer: number | null = null;
 let touchPinned = false;
 let lastPointerType = "mouse";
 
+const palaceRoomBounds: Record<string, OfficeBounds> = {
+  "love": {
+    "left": 2.1875,
+    "top": 12.452830188679245,
+    "width": 20.625,
+    "height": 11.50943396226415
+  },
+  "onboarding": {
+    "left": 2.1875,
+    "top": 25.18867924528302,
+    "width": 20.625,
+    "height": 11.50943396226415
+  },
+  "creation": {
+    "left": 2.1875,
+    "top": 37.924528301886795,
+    "width": 20.625,
+    "height": 11.50943396226415
+  },
+  "meditation": {
+    "left": 2.1875,
+    "top": 50.66037735849057,
+    "width": 20.625,
+    "height": 11.50943396226415
+  },
+  "technology": {
+    "left": 2.1875,
+    "top": 63.39622641509434,
+    "width": 20.625,
+    "height": 11.50943396226415
+  },
+  "connect": {
+    "left": 77.1875,
+    "top": 12.452830188679245,
+    "width": 20.625,
+    "height": 11.50943396226415
+  },
+  "wisdom": {
+    "left": 77.1875,
+    "top": 25.18867924528302,
+    "width": 20.625,
+    "height": 11.50943396226415
+  },
+  "academy": {
+    "left": 77.1875,
+    "top": 37.924528301886795,
+    "width": 20.625,
+    "height": 11.50943396226415
+  },
+  "lovehub": {
+    "left": 77.1875,
+    "top": 50.66037735849057,
+    "width": 20.625,
+    "height": 11.50943396226415
+  },
+  "economy": {
+    "left": 77.1875,
+    "top": 63.39622641509434,
+    "width": 20.625,
+    "height": 11.50943396226415
+  },
+  "agent-lab": {
+    "left": 30.3125,
+    "top": 60.37735849056604,
+    "width": 20.625,
+    "height": 11.50943396226415
+  },
+  "stewardship": {
+    "left": 50.9375,
+    "top": 60.37735849056604,
+    "width": 20.625,
+    "height": 11.50943396226415
+  },
+  "ceo": {
+    "left": 29.375,
+    "top": 12.735849056603774,
+    "width": 41.25,
+    "height": 41.320754716981135
+  }
+};
 function roomBounds(room: OfficeRoom): OfficeBounds {
-  if (room.code === "TRI") return { left: 2, top: 13, width: 34, height: 18 };
-  if (room.code === "ceo")
-    return { left: 38.5, top: 13, width: 25, height: 18 };
-  const index = departments.findIndex((item) => item.code === room.code) - 1;
-  if (index < 0 || index >= 12)
-    throw new Error("Unknown office room: " + room.code);
-  const col = index % 4;
-  const row = Math.floor(index / 4);
-  return {
-    left: [1.5, 27.5, 51, 74][col],
-    top: [33.5, 48, 62.3][row],
-    width: [24, 22, 22, 24.5][col],
-    height: 13.5,
-  };
+  const bounds = palaceRoomBounds[room.code];
+  if (!bounds) throw new Error("Unknown office room: " + room.code);
+  return bounds;
 }
 
 function cancelHide() {
@@ -528,19 +585,58 @@ const agentsLayer = officeElement("agentsLayer", "div");
 const agentRoutes = document.querySelector<SVGSVGElement>("#agentRoutes")!;
 const presenceStatus = officeElement("presenceStatus", "p");
 const homePos: Record<string, OfficePoint> = {
-  ceo: { x: 51, y: 25 },
-  love: { x: 14, y: 41 },
-  connect: { x: 38.5, y: 41 },
-  onboarding: { x: 62, y: 41 },
-  wisdom: { x: 86, y: 41 },
-  creation: { x: 14, y: 55.5 },
-  academy: { x: 38.5, y: 55.5 },
-  meditation: { x: 62, y: 55.5 },
-  lovehub: { x: 86, y: 55.5 },
-  technology: { x: 14, y: 70 },
-  economy: { x: 38.5, y: 70 },
-  "agent-lab": { x: 62, y: 70 },
-  stewardship: { x: 86, y: 70 },
+  "love": {
+    "x": 12.5,
+    "y": 21.31509433962264
+  },
+  "onboarding": {
+    "x": 12.5,
+    "y": 34.050943396226415
+  },
+  "creation": {
+    "x": 12.5,
+    "y": 46.78679245283019
+  },
+  "meditation": {
+    "x": 12.5,
+    "y": 59.52264150943397
+  },
+  "technology": {
+    "x": 12.5,
+    "y": 72.25849056603774
+  },
+  "connect": {
+    "x": 87.5,
+    "y": 21.31509433962264
+  },
+  "wisdom": {
+    "x": 87.5,
+    "y": 34.050943396226415
+  },
+  "academy": {
+    "x": 87.5,
+    "y": 46.78679245283019
+  },
+  "lovehub": {
+    "x": 87.5,
+    "y": 59.52264150943397
+  },
+  "economy": {
+    "x": 87.5,
+    "y": 72.25849056603774
+  },
+  "agent-lab": {
+    "x": 40.625,
+    "y": 69.23962264150944
+  },
+  "stewardship": {
+    "x": 61.25,
+    "y": 69.23962264150944
+  },
+  "ceo": {
+    "x": 50,
+    "y": 44.55283018867925
+  }
 };
 const lumielMarker = document.createElement("div");
 lumielMarker.className = "lumiel-marker";
@@ -550,8 +646,8 @@ lumielMarker.style.left = homePos.ceo.x + "%";
 lumielMarker.style.top = homePos.ceo.y + "%";
 agentsLayer.appendChild(lumielMarker);
 function destPos(event: OfficeEvent): OfficePoint {
-  if (event.to_room === "MEETING") return { x: 82, y: 23.5 };
-  if (event.to_room === "TRI") return { x: 24, y: 25 };
+  // Historical destinations without a visible room return to the executive office.
+  if (event.to_room === "MEETING" || event.to_room === "TRI") return homePos.ceo;
   const raw = String(event.to_room || event.department_code || "01");
   const functionId = window.LUMIEL_FUNCTION_BY_ID[raw]
     ? raw
@@ -559,36 +655,18 @@ function destPos(event: OfficeEvent): OfficePoint {
   return (functionId ? homePos[functionId] : undefined) || homePos.ceo;
 }
 function corridorPath(from: OfficePoint, to: OfficePoint): OfficePoint[] {
-  const corridors = [32.5, 47.3, 61.7, 77];
-  const nearest = (y: number) =>
-    corridors.reduce(
-      (a, b) => (Math.abs(b - y) < Math.abs(a - y) ? b : a),
-      corridors[0],
-    );
-  const fy = nearest(from.y),
-    ty = nearest(to.y);
-  const vx = [27, 50.3, 73.8].reduce(
-    (a, b) =>
-      Math.abs(b - (from.x + to.x) / 2) < Math.abs(a - (from.x + to.x) / 2)
-        ? b
-        : a,
-    50.3,
-  );
-  return [
-    from,
-    { x: from.x, y: fy },
-    { x: vx, y: fy },
-    { x: vx, y: ty },
-    { x: to.x, y: ty },
-    to,
-  ];
+  if (from.x === to.x && from.y === to.y) return [from, to];
+  const lane = to.x < 30 ? 25.44 : to.x > 70 ? 74.56 : 50;
+  const exit = 57;
+  if (to.x >= 30 && to.x <= 70) return [from, {x:50,y:exit}, {x:to.x,y:59}, to];
+  return [from, {x:50,y:exit}, {x:lane,y:exit}, {x:lane,y:to.y}, to];
 }
 function pointOnPath(path: OfficePoint[], progress: number): OfficePoint {
   const segs = [];
   let total = 0;
   for (let i = 0; i < path.length - 1; i++) {
     const dx = path[i + 1].x - path[i].x,
-      dy = (path[i + 1].y - path[i].y) * (786 / 1459);
+      dy = (path[i + 1].y - path[i].y) * (1060 / 1600);
     const len = Math.hypot(dx, dy);
     segs.push(len);
     total += len;
