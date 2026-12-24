@@ -1,0 +1,14 @@
+{
+  "private": true,
+  "scripts": {
+    "test": "tsx security.mts && tsx council.mts && tsx customer-requests.mts && tsx solo-office.mts",
+    "bundle": "esbuild realtime-client.mts --bundle --minify --outfile=../public/assets/realtime-client.js"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.4"
+  },
+  "dependencies": {
+    "@supabase/realtime-js": "2.121.0",
+    "esbuild": "0.28.2"
+  }
+}

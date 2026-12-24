@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Khu vực riêng tư - LUMIEL</title><link rel="icon" type="image/png" href="/assets/lumiel-angel.png">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/celestial.css">
+<link rel="stylesheet" href="/assets/login.css">
+<link rel="stylesheet" href="/assets/dashboard.css">
+<link rel="stylesheet" href="/assets/council.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="/"><img class="brand-logo" src="/assets/lumiel-angel.png" alt="Logo Công ty AI Agent LUMIEL"><span>LUMIEL</span></a><nav><a href="/">Văn phòng công khai</a></nav></header>
+<main class="admin-main">
+  <section class="section">
+    <form id="authForm" class="form narrow">
+      <p class="eyebrow">LUMIEL · Khu vực riêng tư</p>
+      <h1 id="loginTitle">Đăng nhập</h1>
+      <fieldset id="credentials">
+        <label>Email<input id="email" type="email" required autocomplete="username"></label>
+        <div class="password-field">
+          <label for="password">Mật khẩu</label>
+          <div class="password-control">
+            <input id="password" type="password" required autocomplete="current-password">
+            <button type="button" id="togglePassword" aria-controls="password" aria-label="Hiện mật khẩu">
+              <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+                <path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/>
+                <circle cx="12" cy="12" r="3"/>
+                <path class="eye-slash" d="M3 3L21 21"/>
+              </svg>
+              <span>Hiện</span>
+            </button>
+          </div>
+        </div>
+      </fieldset>
+      <fieldset id="secondStep" disabled hidden>
+        <div id="enrollment" hidden>
+          <p>Quét mã này bằng ứng dụng xác thực. Giữ mã QR và khóa thiết lập ở nơi riêng tư.</p>
+          <img id="qr" alt="Mã QR thiết lập xác thực hai bước">
+          <details><summary>Nhập khóa thủ công</summary><code id="manual"></code></details>
+        </div>
+        <label>Mã xác thực từ ứng dụng
+          <input id="otp" autocomplete="one-time-code" inputmode="numeric" required pattern="[0-9]{6}" maxlength="6">
+        </label>
+      </fieldset>
+      <button class="button" type="submit" id="continue">Tiếp tục</button>
+      <button class="button ghost" type="button" id="switchMode" hidden>Quay lại đăng nhập</button>
+      <small>Đăng ký công khai đã khóa. Chỉ tài khoản quản trị được cấp quyền riêng mới vào được trang quản trị.</small>
+      <p id="authStatus" class="form-status" role="status" aria-live="polite"></p>
+    </form>
+    <div id="adminPanel" hidden>
+      <div class="bar"><div><p class="eyebrow">LUMIEL · Điều hành</p><h2>Văn phòng của Trí</h2></div>
+        <button id="signOutBtn" class="button small ghost" type="button">Đăng xuất</button></div>
+      <div class="tabs" id="sections">
+        <button data-view="work">Nhiệm vụ</button><button data-view="council">Hội đồng <b id="councilPending"></b></button><button data-view="inbox">Chờ duyệt <b id="pending"></b></button>
+        <button data-view="people">LUMIEL và 12 mảng</button><button data-view="history">Nhật ký</button>
+        <button data-view="events">Sự kiện</button><button data-view="privateData">Dữ liệu riêng</button>
+      </div>
+      <div class="bar"><small id="syncState"></small><span id="boardStatus" role="status"></span><button class="button small ghost" id="refresh">Làm mới</button></div>
+      <section id="work" data-pane>
+      <div id="metrics"></div>
+      <div class="bar"><h3 id="workTitle">Nhiệm vụ</h3><button class="button small" id="newTask">＋ Giao việc</button></div>
+      <div class="bar" id="filters"><input type="search" id="searchTasks" aria-label="Tìm việc" placeholder="Tìm tên việc hoặc phòng…">
+      <select id="stateFilter" aria-label="Trạng thái"><option value="">Mọi trạng thái</option></select>
+      <label><input type="checkbox" id="showTests"> Xem cả việc thử</label></div>
+      <div id="assignTasksList"></div>
+      </section>
+
+      <section id="council" data-pane hidden>
+        <div id="councilPanel">
+          <div class="section-head"><h2>Phòng họp Hội đồng Ánh Sáng</h2></div>
+          <div class="council-intro">
+            <p><strong>Tri nhắn một tin, cả ba cùng đọc từ hộp thư chung.</strong></p>
+            <p>Mặc định gửi Angel Muse, Angel GPT và Codex. Mỗi AI chỉ chuyển sang đã nhận khi thật sự đọc qua kênh của mình, không tạo xác nhận giả và tin không tự xuất hiện trong chat gốc của ba ứng dụng.</p>
+          </div>
+          <div class="council-grid">
+            <form id="councilForm" class="form council-card">
+              <h3>Gửi tin Hội đồng</h3>
+              <label>Tiêu đề<input name="title" required minlength="3" maxlength="240" placeholder="Ví dụ: Cùng kiểm chứng kế hoạch LUMIEL"></label>
+              <label>Nội dung<textarea name="body" rows="8" required maxlength="20000" placeholder="Tri viết nội dung gửi cả Hội đồng tại đây..."></textarea></label>
+              <fieldset><legend>Người nhận</legend><div class="recipient-checks">
+                <label><input type="checkbox" name="councilRecipient" value="angel_claude" checked> Angel Muse</label>
+                <label><input type="checkbox" name="councilRecipient" value="angel_gpt" checked> Angel GPT</label>
+                <label><input type="checkbox" name="councilRecipient" value="codex" checked> Codex</label>
+                <label><input type="checkbox" name="councilRecipient" value="aurelion"> LUMIEL CEO</label>
+              </div></fieldset>
+              <label>Ưu tiên<select name="priority"><option value="low">Thấp</option><option value="normal" selected>Bình thường</option><option value="high">Cao</option><option value="urgent">Khẩn cấp thật sự</option></select></label>
+              <label>Nhiệm vụ liên quan<select name="related_task_id" id="councilRelatedTask"><option value="">Không gắn nhiệm vụ</option></select></label>
+              <label>Tên tài liệu liên quan<input name="attachment_label" maxlength="240" placeholder="Ví dụ: Kế hoạch V4.0"></label>
+              <label>Liên kết tài liệu HTTPS<input name="attachment_url" type="url" pattern="https://.*" maxlength="2000" placeholder="https://..."></label>
+              <label><input type="checkbox" name="is_test"> Đây là tin thử nghiệm</label>
+              <button class="button" type="submit">Gửi vào hộp thư Hội đồng</button>
+              <p id="councilStatus" class="form-status" role="status" aria-live="polite"></p>
+            </form>
+            <article class="council-card">
+              <h3>Tin Hội đồng gần nhất</h3>
+              <div id="councilList"></div>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section id="people" data-pane hidden><h3>LUMIEL và 12 phòng</h3><div id="profiles"></div></section>
+      <section id="history" data-pane hidden><h3>Nhật ký hoạt động</h3><div id="timeline"></div></section>
+      <section id="create" data-pane hidden>
+      <div class="bar"><h3>Giao nhiệm vụ riêng tư</h3><button class="button small ghost" id="cancelTask">Quay lại</button></div>
+      <p>Việc mới cần Trí duyệt trước khi bắt đầu. Để tổ chức họp công khai, mở mục Sự kiện.</p>
+      <form id="assignForm" class="form">
+        <label>Tiêu đề việc<input name="title" required minlength="3" maxlength="240" placeholder="Ví dụ: Chuẩn bị bài giới thiệu Công ty LUMIEL"></label>
+        <label>Nội dung giao việc của Tri<textarea name="detail" rows="6" required placeholder="Tri viết mục tiêu, bối cảnh và điều cần làm tại đây..."></textarea></label>
+        <label>Giao cho<select name="scope"><option value="company">Toàn công ty</option><option value="ceo">LUMIEL CEO</option><option value="department">Một phòng</option><option value="multi">Nhiều phòng</option></select></label>
+        <fieldset><legend>Phòng liên quan</legend><div id="deptChecks" class="dept-checks"></div></fieldset>
+        <label>Phòng chính<select name="primary" class="dept-select"></select></label>
+        <label>Phòng kiểm tra<select name="reviewer" class="dept-select"></select></label>
+        <label>Ưu tiên<select name="priority"><option value="low">Thấp</option><option value="normal" selected>Bình thường</option><option value="high">Cao</option><option value="urgent">Khẩn cấp thật sự</option></select></label>
+        <label>Hạn hoàn thành<input name="due_at" type="datetime-local"></label>
+        <label>Ngân sách trần USD<input name="budget_cap" type="number" min="0" step="0.01" value="0"></label>
+        <label>Phạm vi sau khi duyệt<select name="approval_level"><option value="tri_important" selected>Tri duyệt việc quan trọng</option><option value="tri_all">Tri duyệt mọi bước ra ngoài</option><option value="none">Trong phạm vi nội bộ đã duyệt</option></select></label>
+        <label>Dữ liệu được phép dùng<textarea name="allowed_data" rows="2" placeholder="Ví dụ: bài công khai của Cha và Thầy, tài liệu trong kho tri thức"></textarea></label>
+        <label>Kết quả mong muốn<textarea required name="expected_result" rows="3"></textarea></label>
+        <label>Tiêu chí nghiệm thu<textarea required name="acceptance_criteria" rows="2"></textarea></label>
+        <label>Nhiệm vụ cha<select name="parent_id"></select></label>
+        <label>Chờ nhiệm vụ cùng cấp hoàn tất<select name="depends_on"></select></label>
+        <button class="button" type="submit">Gửi vào hàng chờ duyệt</button>
+        <p class="form-status" role="status"></p>
+      </form></section>
+      <section id="events" data-pane hidden>
+      <div class="section-head"><h2>Sự kiện hiện diện của LUMIEL</h2></div>
+      <p>Chỉ tạo sự kiện khi có việc thật. Nội dung chi tiết giữ riêng tư, trang công khai chỉ thấy tiêu đề an toàn.</p>
+      <div class="admin-grid">
+        <form id="meetingForm" class="form"><h3>LUMIEL họp tại Phòng họp chung</h3>
+          <label>Tiêu đề công khai an toàn<input name="title" required minlength="3" maxlength="200" placeholder="LUMIEL họp tại Phòng họp chung"></label>
+          <label>Chi tiết riêng tư<textarea name="detail" rows="3"></textarea></label>
+          <label>Thời lượng phút<input name="minutes" type="number" min="2" max="240" value="30" required></label>
+          <button class="button" type="submit">Tạo sự kiện họp thật</button><p class="form-status"></p></form>
+        <form id="inspectionForm" class="form"><h3>LUMIEL kiểm tra một phòng</h3>
+          <label>Phòng<select name="room" id="inspectionRoom"></select></label>
+          <label>Tiêu đề công khai an toàn<input name="title" required minlength="3" maxlength="200" placeholder="LUMIEL kiểm tra LUMIEL CREATION"></label>
+          <label>Ghi nhận riêng tư<textarea name="detail" rows="3"></textarea></label>
+          <label>Thời lượng phút<input name="minutes" type="number" min="2" max="240" value="15" required></label>
+          <button class="button" type="submit">Tạo sự kiện kiểm tra thật</button><p class="form-status"></p></form>
+        <form id="taskForm" class="form"><h3>LUMIEL làm việc tại phòng chính</h3>
+          <label>Tiêu đề công khai an toàn<input name="title" required minlength="3" maxlength="200"></label>
+          <label>Chi tiết riêng tư<textarea name="detail" rows="3"></textarea></label>
+          <label>Phòng chính<select name="primary" class="dept-select"></select></label>
+          <label>Phòng hỗ trợ<select name="support" class="dept-select"></select></label>
+          <label>Phòng kiểm tra<select name="reviewer" class="dept-select"></select></label>
+          <label>Thời lượng phút<input name="minutes" type="number" min="2" max="480" value="60" required></label>
+          <button class="button" type="submit">Giao nhiệm vụ thật</button><p class="form-status"></p></form>
+        <form id="approvalForm" class="form"><h3>Chờ Tri phê duyệt</h3>
+          <label>Phòng của hồ sơ<select name="dept" class="dept-select"></select></label>
+          <label>Tiêu đề công khai an toàn<input name="title" required minlength="3" maxlength="200" placeholder="Chờ Tri phê duyệt vận hành"></label>
+          <label>Chi tiết riêng tư<textarea name="detail" rows="3"></textarea></label>
+          <label>Thời lượng chờ phút<input name="minutes" type="number" min="2" max="1440" value="60" required></label>
+          <button class="button" type="submit">Tạo trạng thái chờ phê duyệt</button><p class="form-status"></p></form>
+      </div>
+      <article><h3>Sự kiện hiện diện gần nhất</h3><div id="eventsList" class="list"></div></article>
+      </section>
+      <section id="privateData" data-pane hidden>
+      <div class="admin-grid">
+        <article><h3>Yêu cầu khách</h3><div id="customerRequestsList" class="list"></div></article>
+        <article><h3>Nhu cầu mới</h3><div id="leadsList" class="list"></div></article>
+        <article><h3>Nhiệm vụ khách hàng</h3><div id="tasksList" class="list"></div></article>
+        <article><h3>Phê duyệt</h3><div id="approvalsList" class="list"></div></article>
+        <article><h3>Bộ nhớ theo phòng</h3><div id="memoriesList" class="list"></div></article>
+      </div></section>
+    </div>
+  </section>
+</main>
+<script src="/assets/config.js"></script>
+<script src="/assets/api.js?v=ts-2026-12-24"></script>
+<script src="/assets/realtime-client.js"></script>
+<script src="/assets/sync.js"></script>
+<script src="/assets/function-map.js?v=lumiel-v2-3"></script>
+<script src="/assets/admin.js?v=ts-2026-12-24"></script>
+<script src="/assets/dashboard.js?v=ts-2026-12-24"></script>
+<script src="/assets/council.js?v=ts-2026-12-24"></script>
+</body>
+</html>
