@@ -3,7 +3,7 @@
   "private": true,
   "scripts": {
     "typecheck": "tsc && tsc -p tsconfig.tools.json",
-    "build": "npm run typecheck && tsx scripts/build.mts && npm run bundle --prefix tests",
+    "build": "npm ci --prefix tests && npm run typecheck && tsx scripts/build.mts && npm run bundle --prefix tests",
     "test": "npm test --prefix tests"
   },
   "devDependencies": {
